@@ -1,0 +1,5 @@
+posts = "Entradas"
+tags = "Etiquetas"
+all = "Todas las entradas"
+none = "Aún no hay entradas"
+notFound = "Página no encontrada"

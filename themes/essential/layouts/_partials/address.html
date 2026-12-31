@@ -1,0 +1,3 @@
+{{- /* An address of this site ("/about/") gets the site's own folder, if it has one. */ -}}
+{{- if and (hasPrefix . "/") (not (hasPrefix . "//")) -}}{{- return (relURL (strings.TrimPrefix "/" .)) -}}{{- end -}}
+{{- return . -}}

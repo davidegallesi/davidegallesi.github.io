@@ -1,0 +1,6 @@
+{{ $folder := .Get "folder" | default "" }}
+{{ $images := slice }}
+{{ range resources.Match (printf "media/%s*" (cond (eq $folder "") "" (printf "%s/" $folder))) }}{{ if eq .MediaType.MainType "image" }}{{ $images = $images | append . }}{{ end }}{{ end }}
+<div class="gallery">
+{{ range $images }}{{ $name := path.BaseName .Name }}{{ $text := replaceRE `^[0-9]+[-_ .]+` "" $name | replaceRE `[-_]+` " " }}{{ $thumb := . }}{{ if reflect.IsImageResourceProcessable . }}{{ $thumb = . | images.Filter images.AutoOrient }}{{ $size := 640 }}{{ if or (gt $thumb.Width $size) (gt $thumb.Height $size) }}{{ $thumb = $thumb.Fit "640x640" }}{{ end }}{{ end }}<a href="{{ .RelPermalink }}"><img src="{{ $thumb.RelPermalink }}" alt="{{ $text }}" loading="lazy"></a>
+{{ end }}</div>

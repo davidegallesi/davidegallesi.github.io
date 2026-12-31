@@ -1,0 +1,4 @@
+<ul class="post-list">
+{{ range . }}<li><time datetime="{{ .Date.Format "2006-01-02" }}">{{ time.Format ":date_medium" .Date }}</time> <a href="{{ .RelPermalink }}">{{ .Title }}</a></li>
+{{ else }}<li>{{ T "none" }}</li>
+{{ end }}</ul>

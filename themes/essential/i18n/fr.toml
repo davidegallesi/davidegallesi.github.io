@@ -1,0 +1,5 @@
+posts = "Articles"
+tags = "Tags"
+all = "Tous les articles"
+none = "Aucun article pour le moment"
+notFound = "Page introuvable"

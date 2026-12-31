@@ -1,0 +1,38 @@
+:root {
+  --text: #222; --quiet: #666; --back: #fff; --line: #ddd; --link: #0b57a4; --code: #f4f4f2;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --text: #e4e4e2; --quiet: #a0a09c; --back: #1b1b1a; --line: #3a3a38; --link: #8ab8ec; --code: #282826; }
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0 auto; padding: 2rem 1.25rem; max-width: 42rem;
+  background: var(--back); color: var(--text);
+  font: 1.0625rem/1.65 ui-serif, Georgia, serif;
+}
+.site-header, .site-footer, .meta, .tags, .post-list time { font-family: system-ui, sans-serif; }
+.site-header { margin-bottom: 3rem; }
+.site-title { font-weight: 700; font-size: 1.2rem; color: inherit; text-decoration: none; }
+nav { margin-top: .4rem; }
+nav a { margin-right: .9rem; }
+a { color: var(--link); text-underline-offset: .15em; }
+h1, h2, h3 { line-height: 1.25; margin: 2em 0 .6em; }
+h1 { margin-top: 0; }
+.meta, .post-list time, .site-footer, small { color: var(--quiet); font-size: .9rem; }
+img, video, iframe { max-width: 100%; }
+img { height: auto; }
+blockquote { margin-inline: 0; padding-left: 1.1rem; border-left: 3px solid var(--line); color: var(--quiet); }
+pre, code { font-family: ui-monospace, Menlo, monospace; font-size: .9em; background: var(--code); }
+code { padding: .1em .3em; border-radius: 3px; }
+pre { padding: 1rem; overflow-x: auto; border-radius: 5px; }
+pre code { padding: 0; font-size: 1em; }
+table { border-collapse: collapse; display: block; overflow-x: auto; }
+th, td { padding: .4rem .7rem; border: 1px solid var(--line); text-align: left; }
+hr { border: 0; border-top: 1px solid var(--line); margin: 2.5rem 0; }
+.post-list, .tag-list { list-style: none; padding: 0; }
+.post-list li { display: flex; gap: 1rem; margin: .5rem 0; }
+.post-list time { flex: 0 0 7.5rem; padding-top: .15rem; }
+.gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr)); gap: .6rem; margin: 1.5rem 0; }
+.gallery img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 4px; }
+.site-footer { margin-top: 4rem; }
+@media (max-width: 30rem) { .post-list li { flex-direction: column; gap: 0; } .post-list time { flex: none; } }

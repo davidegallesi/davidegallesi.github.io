@@ -1,0 +1,2 @@
+<img src="{{ partial "address.html" .Destination | safeURL }}" alt="{{ .PlainText }}"{{ with .Title }} title="{{ . }}"{{ end }} loading="lazy">
+{{- /* no space after the image */ -}}

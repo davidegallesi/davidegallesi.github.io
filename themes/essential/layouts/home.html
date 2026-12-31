@@ -1,0 +1,8 @@
+{{ define "main" }}
+{{ .Content }}
+{{ if not (or (.HasShortcode "posts") (.HasShortcode "archive")) }}{{ $posts := (where site.RegularPages "Section" "posts").ByDate.Reverse }}
+<section class="latest">
+{{ partial "post-list.html" (first 10 $posts) }}
+{{ if gt (len $posts) 10 }}<p><a href="{{ relURL "posts/" }}">{{ T "all" }}</a></p>{{ end }}
+</section>{{ end }}
+{{ end }}

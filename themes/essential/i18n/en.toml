@@ -1,0 +1,5 @@
+posts = "Posts"
+tags = "Tags"
+all = "All posts"
+none = "No posts yet"
+notFound = "Page not found"

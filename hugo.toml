@@ -1,0 +1,66 @@
+title = "Sample Blog"
+baseURL = "https://davidegallesi.github.io/"
+theme = "essential"
+defaultContentLanguage = "en"
+timeZone = "Europe/Rome"
+enableRobotsTXT = true
+# Dates are never in the future; this forgives clocks that disagree.
+buildFuture = true
+
+[languages.en]
+locale = "en"
+
+[taxonomies]
+tag = "tags"
+
+[outputs]
+home = ["html", "rss"]
+section = ["html"]
+term = ["html"]
+taxonomy = ["html"]
+
+[markup.goldmark.renderer]
+unsafe = true
+[markup.goldmark.extensions]
+typographer = false
+[markup.goldmark.parser]
+wrapStandAloneImageWithinParagraph = false
+[markup.highlight]
+noClasses = false
+
+# Hugo only turns files into pages: it runs nothing and downloads nothing.
+[security.exec]
+allow = ["none"]
+[security.http]
+urls = ["none"]
+
+[module]
+[[module.mounts]]
+source = "content"
+target = "content"
+[[module.mounts]]
+source = "static"
+target = "static"
+[[module.mounts]]
+source = "i18n"
+target = "i18n"
+[[module.mounts]]
+source = "layouts"
+target = "layouts"
+[[module.mounts]]
+source = "assets"
+target = "assets"
+# Images of the galleries, to make thumbnails of.
+[[module.mounts]]
+source = "static/media"
+target = "assets/media"
+
+[[menus.main]]
+name = "Home"
+url = "/"
+weight = 1
+
+[[menus.main]]
+name = "About"
+url = "/about/"
+weight = 2

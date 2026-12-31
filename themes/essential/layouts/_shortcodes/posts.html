@@ -1,0 +1,5 @@
+{{ $posts := where site.RegularPages "Section" "posts" }}
+{{ with .Get "tag" }}{{ $tag := . | lower }}{{ $found := slice }}{{ range $posts }}{{ $page := . }}{{ range .Params.tags }}{{ if eq (lower .) $tag }}{{ $found = $found | append $page }}{{ end }}{{ end }}{{ end }}{{ $posts = $found }}{{ end }}
+{{ $posts = sort $posts "Date" "desc" }}
+{{ with .Get "limit" }}{{ $posts = first (int .) $posts }}{{ end }}
+{{ partial "post-list.html" $posts }}

@@ -1,0 +1,3 @@
+{{- if eq .Kind "section" -}}{{- return (T "posts") -}}{{- end -}}
+{{- if eq .Kind "taxonomy" -}}{{- return (T "tags") -}}{{- end -}}
+{{- return .Title -}}
