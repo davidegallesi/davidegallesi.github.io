@@ -1,6 +1,6 @@
 {
   "date" : "2024-11-15T00:00:00+01:00",
-  "lastmod" : "2026-12-29T12:33:58+01:00",
+  "lastmod" : "2026-12-31T12:32:02+01:00",
   "params" : {
 
   },
@@ -11,4 +11,4 @@
 
 Feeding my [Tsundoku](/tsundoku).
 
-![](https://bear-images.sfo2.cdn.digitaloceanspaces.com/tigro/5f61e071250b4858ac5acdb6b392e8a0.webp)
+![](/media/2024/5f61e071250b4858ac5acdb6b392e8a0.webp)
