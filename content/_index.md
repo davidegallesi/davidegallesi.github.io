@@ -1,5 +1,4 @@
 {
-  "title" : "Sample Blog"
+  "title" : "dg"
 }
 
-Welcome to the *sample* blog.

@@ -1,4 +1,4 @@
-title = "Sample Blog"
+title = "dg"
 baseURL = "https://davidegallesi.github.io/"
 theme = "essential"
 defaultContentLanguage = "en"
@@ -54,13 +54,3 @@ target = "assets"
 [[module.mounts]]
 source = "static/media"
 target = "assets/media"
-
-[[menus.main]]
-name = "Home"
-url = "/"
-weight = 1
-
-[[menus.main]]
-name = "About"
-url = "/about/"
-weight = 2
