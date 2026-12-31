@@ -6,8 +6,7 @@
     "content/about.md" : "3e969b7d39ae5f9c473e2168cdcb3a4869a7dde7",
     "content/posts/2026/10/out-of-place.md" : "4b9cd7ea836eeb441e24a9e08a923348da4d9b4a",
     "content/posts/2026/11/first-post.md" : "6a70bba18194b44ae50f9c000b139d56225c491f",
-    "content/posts/2026/12/a-walk.md" : "56226d693b8d7ee3134318e636361592a50d531c",
-    "content/posts/2026/12/finished.md" : "e453311f1a9cacbf69ebe918da42d3d77a68a55e",
+    "content/posts/2026/12/a-walk.md" : "4ad29ccc9eddd020e5fecaccc76663e7b09efee5",
     "content/posts/_index.md" : "f5ed717bad58adef503251e51c56199ce82653b6",
     "hugo.toml" : "c7d2654936f47801f035b193befe08b3389c93f9",
     "themes/essential/assets/css/main.css" : "5f2745f7d640834c47e0a9f5509ac9fafccea22d",
@@ -35,7 +34,7 @@
     "themes/essential/layouts/taxonomy.html" : "79525aaca1feb40feac7b8ec7d519b1c052e7cd4",
     "themes/essential/layouts/term.html" : "f28971979853c20b9be64ae32167d264efcd17f3"
   },
-  "publishedAt" : "2026-12-31T09:38:42Z",
+  "publishedAt" : "2026-12-31T09:45:07Z",
   "theme" : "essential 1.0.0",
   "version" : 1
 }
