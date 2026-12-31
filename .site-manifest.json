@@ -2,6 +2,8 @@
   "files" : {
     ".github/workflows/pages.yml" : "9ce30cb7ab04fd172058df539836d5324f9d110a",
     "content/_index.md" : "7861077f359a90e9aaf71b8a8569057099092801",
+    "content/posts/2026/12/currently-inked.md" : "cd61519ca97be315b00e7c717c09e8fb436849b3",
+    "content/posts/2026/12/tsundoku-update.md" : "34fc92b28a0e988e86881ef2da468df91a7989e4",
     "content/posts/_index.md" : "f5ed717bad58adef503251e51c56199ce82653b6",
     "hugo.toml" : "53f65ba95444659731c8234603d99a291ee77ee1",
     "themes/essential/assets/css/main.css" : "5f2745f7d640834c47e0a9f5509ac9fafccea22d",
@@ -29,7 +31,7 @@
     "themes/essential/layouts/taxonomy.html" : "79525aaca1feb40feac7b8ec7d519b1c052e7cd4",
     "themes/essential/layouts/term.html" : "f28971979853c20b9be64ae32167d264efcd17f3"
   },
-  "publishedAt" : "2026-12-31T09:52:22Z",
+  "publishedAt" : "2026-12-31T09:53:54Z",
   "theme" : "essential 1.0.0",
   "version" : 1
 }
