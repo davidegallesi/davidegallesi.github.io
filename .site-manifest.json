@@ -53,7 +53,7 @@
     "content/posts/2026/11/una-spaventosa-tristezza.md" : "aa07134b0a9e7c872be4530a024487522367f844",
     "content/posts/2026/12/bear-blog-actions-for-drafts-version-104.md" : "1cad39578d76d4274163fe0f08a4b42e610106f6",
     "content/posts/2026/12/currently-inked.md" : "cd61519ca97be315b00e7c717c09e8fb436849b3",
-    "content/posts/2026/12/hello-world.md" : "a3e63130891021eb30aa72f98c9186711f076710",
+    "content/posts/2026/12/hello-world.md" : "46d6d531438339d3d23f489b5c702b94b65a1265",
     "content/posts/2026/12/tsundoku-update.md" : "34fc92b28a0e988e86881ef2da468df91a7989e4",
     "content/posts/_index.md" : "f5ed717bad58adef503251e51c56199ce82653b6",
     "hugo.toml" : "53f65ba95444659731c8234603d99a291ee77ee1",
@@ -82,7 +82,7 @@
     "themes/essential/layouts/taxonomy.html" : "79525aaca1feb40feac7b8ec7d519b1c052e7cd4",
     "themes/essential/layouts/term.html" : "f28971979853c20b9be64ae32167d264efcd17f3"
   },
-  "publishedAt" : "2026-12-31T10:01:14Z",
+  "publishedAt" : "2026-12-31T10:06:01Z",
   "theme" : "essential 1.0.0",
   "version" : 1
 }
