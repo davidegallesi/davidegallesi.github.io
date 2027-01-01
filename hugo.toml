@@ -86,5 +86,5 @@ weight = 2
 
 [[menus.main]]
 name = "archive"
-url = "/all/"
+url = "/posts/"
 weight = 3
