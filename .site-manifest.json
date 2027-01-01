@@ -58,6 +58,7 @@
     "content/posts/2026/12/hello-world.md" : "07ec066530bd2118aa436bd1281d8b70627d248f",
     "content/posts/2026/12/tsundoku-update.md" : "34fc92b28a0e988e86881ef2da468df91a7989e4",
     "content/posts/_index.md" : "f5ed717bad58adef503251e51c56199ce82653b6",
+    "content/tsundoku.md" : "ba923862ce56dcfaf5dfe5cd3abe8c07d37ff91d",
     "hugo.toml" : "ae1f1de3eb519148e492d5c3892c939e133d4ec5",
     "layouts/_partials/nav.html" : "05c4cb0f801b178b912d9a34a032e40a399d216c",
     "layouts/page.html" : "a139c58784ec83abf6f47cbd721ccbe3ea8bec82",
@@ -106,7 +107,7 @@
     "themes/essential/layouts/taxonomy.html" : "79525aaca1feb40feac7b8ec7d519b1c052e7cd4",
     "themes/essential/layouts/term.html" : "f28971979853c20b9be64ae32167d264efcd17f3"
   },
-  "publishedAt" : "2027-01-01T11:34:31Z",
+  "publishedAt" : "2027-01-01T11:43:00Z",
   "theme" : "essential 1.1.0",
   "version" : 1
 }
