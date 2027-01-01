@@ -1,6 +1,6 @@
 {
   "date" : "2025-01-10T12:11:00+01:00",
-  "lastmod" : "2026-12-29T12:33:56+01:00",
+  "lastmod" : "2027-01-01T12:18:30+01:00",
   "params" : {
 
   },
@@ -8,8 +8,6 @@
   "title" : "now",
   "url" : "/now/"
 }
-
-# Now
 
 Hello, my name is Davide I live in Milano, Italy. It’s winter and this is what I’m doing now.
 

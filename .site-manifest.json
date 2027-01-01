@@ -3,7 +3,7 @@
     ".github/workflows/pages.yml" : "9ce30cb7ab04fd172058df539836d5324f9d110a",
     "assets/css/user.css" : "d7af99776cbc6fe0c9b730726faafc38b0dd9270",
     "content/_index.md" : "7861077f359a90e9aaf71b8a8569057099092801",
-    "content/now.md" : "55a7992ea0603cddd99a1d2d6cc96d024dc15e4b",
+    "content/now.md" : "1861f2e0fccdd8d65dd8e482d26df116157b7777",
     "content/posts/2010/01/abitudinari.md" : "e80fa5d3740ced02544f336e6d4c51bf80b1ce19",
     "content/posts/2011/08/convincersi.md" : "59d82d059bf525c99e1d54925d62aaf93548e5c9",
     "content/posts/2011/09/cio-che-rimane.md" : "3903724c9fb40c7906025e48598638be32fb749a",
@@ -104,7 +104,7 @@
     "themes/essential/layouts/taxonomy.html" : "79525aaca1feb40feac7b8ec7d519b1c052e7cd4",
     "themes/essential/layouts/term.html" : "f28971979853c20b9be64ae32167d264efcd17f3"
   },
-  "publishedAt" : "2027-01-01T11:17:42Z",
+  "publishedAt" : "2027-01-01T11:18:36Z",
   "theme" : "essential 1.1.0",
   "version" : 1
 }
