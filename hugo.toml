@@ -14,7 +14,7 @@ locale = "en"
 
 [params]
 home = "titles"
-postsPerPage = 10
+postsPerPage = 20
 showsDates = true
 showsTags = true
 showsReadingTime = true
