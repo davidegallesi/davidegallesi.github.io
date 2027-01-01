@@ -1,0 +1,6 @@
+{{- /* The menu, closed until the logo is clicked. */ -}}
+{{ with site.Menus.main }}<nav class="menu">
+<input type="checkbox" id="menu-toggle" aria-label="Menu">
+<div class="logo" aria-hidden="true">{{ range seq 12 }}<i></i>{{ end }}</div>
+<div class="menu-items">{{ range . }}<a href="{{ .URL }}">{{ .Name }}</a>{{ end }}</div>
+</nav>{{ end }}

@@ -1,0 +1,263 @@
+/* marginalia, adattato da Bear Blog a BlogPublisher
+   Incollare in: Site > Theme CSS
+
+   Il logo animato del menu richiede _layouts/_partials/nav.html;
+   post precedente e successivo richiedono _layouts/page.html.
+   Senza quei file il menu resta sempre visibile, con i punti tra le voci. */
+
+/* ---------- Colori e misure: si cambia tutto da qui ---------- */
+
+:root {
+  color-scheme: light;   /* sempre chiaro, come su Bear */
+
+  --accent: #A44232;     /* rosso: solo il punto del logo */
+  --back: #ffffff;       /* sfondo della pagina */
+
+  /* inchiostro (attivo) */
+  --ink: #1D252B;        /* testo, date, punti del logo */
+  --link: #5c6871;       /* link, menu */
+  --line: #c4c4c4;       /* bordo sotto i link */
+  --code: #f3f3f3;       /* sfondo del codice */
+
+  /* teal: copiare questi valori al posto dei quattro sopra
+  --ink: #0d2f3a;  --link: #2f7482;  --line: #a9cad1;  --code: #eaf3f5; */
+
+  /* seppia
+  --ink: #33231a;  --link: #80654f;  --line: #d3c5bb;  --code: #f7f3f0; */
+
+  --text: var(--ink);    /* nel tema --text e --quiet sono colori */
+  --quiet: var(--ink);
+
+  --column: 620px;
+  --size: 16px;          /* testo e titoli dell'elenco */
+  --menu: 14px;          /* voci del menu */
+  --small: 13px;         /* date e fondo pagina */
+
+  /* Per scegliere il font in Appearance, togliere queste due righe */
+  --font: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --ui: var(--font);
+}
+
+/* ---------- Base ---------- */
+
+body {
+  max-width: var(--column);
+  padding: 32px 24px 72px;
+  font-size: var(--size);
+  line-height: 1.7;
+  overflow-wrap: break-word;
+  -webkit-text-size-adjust: 100%;
+}
+
+main { margin-top: 52px; }
+
+h1, h2, h3, h4, h5, h6 { font-weight: 600; line-height: 1.3; text-wrap: balance; }
+h1 { font-size: 24px; margin: 0; }
+h2 { font-size: 20px; margin: 44px 0 0; }
+h3, h4, h5, h6 { font-size: var(--size); margin: 36px 0 0; }
+
+main :is(p, ul, ol, blockquote, pre, table, .highlight) { margin: 26px 0; }
+
+/* ---------- Link: bordo inferiore, niente sottolineatura ---------- */
+
+a, a:visited { color: var(--link); text-decoration: none; }
+
+main a, .site-footer a { border-bottom: 1px solid var(--line); padding-bottom: 1px; }
+main a:hover, .site-footer a:hover { border-bottom-color: currentColor; }
+main a:has(> img:only-child) { border: 0; padding: 0; }
+
+:focus-visible { outline: 2px solid var(--link); outline-offset: 3px; }
+
+/* ---------- Intestazione e menu ---------- */
+
+/* Il nome del blog resta solo nel titolo della scheda del browser */
+.site-title { display: none; }
+.site-header { margin: 0; }
+
+:is(.site-header, .site-footer) nav { margin: 0; font-size: var(--menu); line-height: 1.5; }
+:is(.site-header, .site-footer) nav a { margin: 0; padding: 10px 0; border: 0; }
+:is(.site-header, .site-footer) nav a:hover { color: var(--ink); }
+
+/* Punto centrato tra le voci */
+:is(.site-header, .site-footer) nav a + a::before {
+  content: "\00b7";
+  margin: 0 clamp(4px, 1.6vw, 8px);
+  color: var(--link);
+}
+
+.menu { position: relative; display: flex; align-items: center; width: 100%; min-height: 44px; }
+
+/* La casella di spunta è invisibile: fa solo da area sensibile */
+#menu-toggle {
+  appearance: none;
+  -webkit-appearance: none;
+  order: 2;                    /* all'estremità destra */
+  flex: none;
+  width: 46px;
+  height: 46px;
+  margin: -1px -9px -1px 4px;  /* allinea i punti al margine della colonna */
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+#menu-toggle:focus-visible { border-radius: 50%; }
+
+/* Logo marginalia: dodici punti, uno per elemento. Si anima solo "transform",
+   che il browser affida alla scheda grafica senza ridisegnare la pagina */
+.logo {
+  --breath: 20s;               /* tre respiri, pause comprese */
+
+  position: absolute;
+  top: 50%;
+  right: -9px;
+  width: 46px;
+  height: 46px;
+  margin-top: -23px;
+  pointer-events: none;
+  contain: strict;
+}
+
+.logo i {
+  position: absolute;
+  top: calc(50% - 6px);
+  left: calc(50% - 6px);
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--ink);
+  animation: var(--breath) ease-in-out infinite;
+}
+
+/* Posizione e grandezza di ogni punto (scale(1) = 12 pixel);
+   il secondo e' quello rosso */
+.logo i:nth-child(1) { transform: translate(0px, -12.36px) scale(0.345); animation-name: dot1; }
+.logo i:nth-child(2) { background: var(--accent); transform: translate(9.34px, -13.87px) scale(0.46); animation-name: dot2; }
+.logo i:nth-child(3) { transform: translate(10.7px, -6.19px) scale(0.292); animation-name: dot3; }
+.logo i:nth-child(4) { transform: translate(12.36px, 0px) scale(0.215); animation-name: dot4; }
+.logo i:nth-child(5) { transform: translate(10.7px, 6.19px) scale(0.422); animation-name: dot5; }
+.logo i:nth-child(6) { transform: translate(6.19px, 10.7px) scale(0.231); animation-name: dot6; }
+.logo i:nth-child(7) { transform: translate(0px, 12.36px) scale(0.361); animation-name: dot7; }
+.logo i:nth-child(8) { transform: translate(-6.19px, 10.7px) scale(0.268); animation-name: dot8; }
+.logo i:nth-child(9) { transform: translate(-10.7px, 6.19px) scale(0.46); animation-name: dot9; }
+.logo i:nth-child(10) { transform: translate(-12.36px, 0px) scale(0.307); animation-name: dot10; }
+.logo i:nth-child(11) { transform: translate(-10.7px, -6.19px) scale(0.215); animation-name: dot11; }
+.logo i:nth-child(12) { transform: translate(-6.19px, -10.7px) scale(0.422); animation-name: dot12; }
+
+/* Percorsi: ogni punto parte, rallenta e torna per conto suo */
+@keyframes dot1 { 0%, 2.3% { transform: translate(0px, -12.36px) scale(0.345) } 9.7%, 17.7% { transform: translate(0px, -6.05px) scale(0.238) } 23.9%, 36.3% { transform: translate(0px, -12.36px) scale(0.345) } 42.7%, 49.4% { transform: translate(0px, -7.05px) scale(0.255) } 56%, 67.1% { transform: translate(0px, -12.36px) scale(0.345) } 73.9%, 81% { transform: translate(0px, -6.68px) scale(0.248) } 88.1%, 100% { transform: translate(0px, -12.36px) scale(0.345) } }
+@keyframes dot2 { 0%, 0.2% { transform: translate(9.34px, -13.87px) scale(0.46) } 8.7%, 17.9% { transform: translate(4.85px, -7.21px) scale(0.327) } 24.5%, 34.1% { transform: translate(9.34px, -13.87px) scale(0.46) } 40.2%, 49.4% { transform: translate(3.83px, -5.68px) scale(0.299) } 54.6%, 67.9% { transform: translate(9.34px, -13.87px) scale(0.46) } 74%, 82.5% { transform: translate(5.42px, -8.04px) scale(0.345) } 88.6%, 100% { transform: translate(9.34px, -13.87px) scale(0.46) } }
+@keyframes dot3 { 0%, 2.6% { transform: translate(10.7px, -6.19px) scale(0.292) } 10.2%, 16% { transform: translate(5.13px, -2.97px) scale(0.201) } 22.7%, 34.7% { transform: translate(10.7px, -6.19px) scale(0.292) } 43.2%, 51.3% { transform: translate(5.78px, -3.33px) scale(0.21) } 58%, 68.2% { transform: translate(10.7px, -6.19px) scale(0.292) } 74.8%, 81.8% { transform: translate(6px, -3.46px) scale(0.216) } 87%, 100% { transform: translate(10.7px, -6.19px) scale(0.292) } }
+@keyframes dot4 { 0%, 2% { transform: translate(12.36px, 0px) scale(0.215) } 10.1%, 15.5% { transform: translate(7.17px, 0px) scale(0.161) } 22.9%, 33.3% { transform: translate(12.36px, 0px) scale(0.215) } 39.9%, 51% { transform: translate(7.54px, 0px) scale(0.166) } 57.1%, 68.7% { transform: translate(12.36px, 0px) scale(0.215) } 74.8%, 83.2% { transform: translate(5.31px, 0px) scale(0.142) } 90.1%, 100% { transform: translate(12.36px, 0px) scale(0.215) } }
+@keyframes dot5 { 0%, 0.4% { transform: translate(10.7px, 6.19px) scale(0.422) } 7.3%, 17.9% { transform: translate(4.17px, 2.42px) scale(0.266) } 24.6%, 34.6% { transform: translate(10.7px, 6.19px) scale(0.422) } 40.8%, 47.6% { transform: translate(4.39px, 2.54px) scale(0.274) } 54.6%, 69.5% { transform: translate(10.7px, 6.19px) scale(0.422) } 76.6%, 81.4% { transform: translate(4.17px, 2.42px) scale(0.266) } 88.3%, 100% { transform: translate(10.7px, 6.19px) scale(0.422) } }
+@keyframes dot6 { 0%, 3.2% { transform: translate(6.19px, 10.7px) scale(0.231) } 9.5%, 15.7% { transform: translate(2.66px, 4.6px) scale(0.152) } 21.2%, 38.2% { transform: translate(6.19px, 10.7px) scale(0.231) } 46.2%, 48.5% { transform: translate(2.54px, 4.39px) scale(0.15) } 55.8%, 68.6% { transform: translate(6.19px, 10.7px) scale(0.231) } 76.8%, 83.2% { transform: translate(3.84px, 6.64px) scale(0.178) } 88.5%, 100% { transform: translate(6.19px, 10.7px) scale(0.231) } }
+@keyframes dot7 { 0%, 1.1% { transform: translate(0px, 12.36px) scale(0.361) } 7.7%, 17.1% { transform: translate(0px, 5.44px) scale(0.238) } 22.9%, 33.7% { transform: translate(0px, 12.36px) scale(0.361) } 39.9%, 49.7% { transform: translate(0px, 6.43px) scale(0.256) } 55.3%, 68.5% { transform: translate(0px, 12.36px) scale(0.361) } 75.7%, 84.5% { transform: translate(0px, 6.31px) scale(0.256) } 90.7%, 100% { transform: translate(0px, 12.36px) scale(0.361) } }
+@keyframes dot8 { 0%, 4.3% { transform: translate(-6.19px, 10.7px) scale(0.268) } 10.8%, 14.6% { transform: translate(-3.52px, 6.1px) scale(0.199) } 21.9%, 34.6% { transform: translate(-6.19px, 10.7px) scale(0.268) } 41.1%, 50.3% { transform: translate(-2.54px, 4.39px) scale(0.174) } 57.6%, 71.4% { transform: translate(-6.19px, 10.7px) scale(0.268) } 79.6%, 83.1% { transform: translate(-2.42px, 4.17px) scale(0.169) } 89.1%, 100% { transform: translate(-6.19px, 10.7px) scale(0.268) } }
+@keyframes dot9 { 0%, 0.2% { transform: translate(-10.7px, 6.19px) scale(0.46) } 8.6%, 15% { transform: translate(-4.6px, 2.66px) scale(0.304) } 21.7%, 37.5% { transform: translate(-10.7px, 6.19px) scale(0.46) } 44.9%, 48.5% { transform: translate(-5.89px, 3.4px) scale(0.336) } 53.9%, 67% { transform: translate(-10.7px, 6.19px) scale(0.46) } 73.6%, 82.9% { transform: translate(-5.57px, 3.21px) scale(0.327) } 90%, 100% { transform: translate(-10.7px, 6.19px) scale(0.46) } }
+@keyframes dot10 { 0%, 1.4% { transform: translate(-12.36px, 0px) scale(0.307) } 9.7%, 14.8% { transform: translate(-5.31px, 0px) scale(0.202) } 19.9%, 35.6% { transform: translate(-12.36px, 0px) scale(0.307) } 41.7%, 48% { transform: translate(-6.31px, 0px) scale(0.218) } 54%, 67.3% { transform: translate(-12.36px, 0px) scale(0.307) } 74.2%, 84.2% { transform: translate(-6.55px, 0px) scale(0.221) } 91.3%, 100% { transform: translate(-12.36px, 0px) scale(0.307) } }
+@keyframes dot11 { 0%, 3.5% { transform: translate(-10.7px, -6.19px) scale(0.215) } 10.9%, 14.6% { transform: translate(-3.85px, -2.23px) scale(0.133) } 19.6%, 37.9% { transform: translate(-10.7px, -6.19px) scale(0.215) } 45.6%, 51.2% { transform: translate(-5.68px, -3.28px) scale(0.155) } 56.2%, 69.1% { transform: translate(-10.7px, -6.19px) scale(0.215) } 76.9%, 81.9% { transform: translate(-4.07px, -2.35px) scale(0.135) } 89.4%, 100% { transform: translate(-10.7px, -6.19px) scale(0.215) } }
+@keyframes dot12 { 0%, 2.7% { transform: translate(-6.19px, -10.7px) scale(0.422) } 10.6%, 17.6% { transform: translate(-3.33px, -5.78px) scale(0.304) } 24.4%, 37.3% { transform: translate(-6.19px, -10.7px) scale(0.422) } 45.6%, 48.7% { transform: translate(-3.65px, -6.32px) scale(0.316) } 55.5%, 71% { transform: translate(-6.19px, -10.7px) scale(0.422) } 78.1%, 83.8% { transform: translate(-3.15px, -5.46px) scale(0.299) } 91%, 100% { transform: translate(-6.19px, -10.7px) scale(0.422) } }
+
+/* Voci: chiuse in partenza, escono dal logo verso sinistra */
+.menu-items {
+  position: relative;
+  z-index: 1;
+  order: 1;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  min-width: 0;
+  margin-left: auto;
+  visibility: hidden;
+  clip-path: inset(0 0 0 100%);
+  transition: clip-path 320ms ease-in, visibility 0ms 320ms;
+}
+#menu-toggle:checked ~ .menu-items {
+  visibility: visible;
+  clip-path: inset(0);
+  transition: clip-path 340ms ease-out, visibility 0ms;
+}
+
+/* ---------- Elenco delle note: titolo a sinistra, data a destra ---------- */
+
+main .post-list { margin: 0; }
+.latest { margin-top: 26px; }
+.latest:first-child { margin-top: 0; }
+main h1 + .post-list { margin-top: 36px; }
+main h2 + .post-list { margin-top: 20px; }
+
+.post-list li {
+  flex-flow: row wrap;
+  align-items: baseline;
+  gap: 0 20px;
+  margin: 0 0 16px;
+}
+
+/* Il titolo riempie la riga. Il bordo segue solo il testo, anche su più righe */
+.post-list li > a {
+  order: 1;
+  flex: 1 1 0;
+  min-width: 0;
+  border: 0;
+  padding: 0;
+  text-decoration: underline 1px var(--line);
+  text-underline-offset: 5px;
+  text-decoration-skip-ink: none;
+}
+.post-list li > a:hover { text-decoration-color: currentColor; }
+
+.post-list time {
+  order: 2;
+  flex: none;
+  padding: 0;
+  font-size: var(--small);
+  line-height: 1.5;
+  white-space: nowrap;
+}
+time { font-variant-numeric: tabular-nums; }
+
+/* ---------- Pagina del singolo post: data sotto il titolo ---------- */
+
+main .meta { margin: 6px 0 36px; font-size: var(--small); line-height: 1.5; }
+main .tags { font-size: var(--small); }
+
+/* ---------- Contenuti ---------- */
+
+img { display: block; }
+
+blockquote { padding: 0 0 0 24px; border: 0; color: inherit; font-style: italic; }
+
+code { padding: 2px 4px; border-radius: 0; font-size: 0.85em; }
+pre { padding: 16px; border-radius: 0; font-size: 1em; line-height: 1.5; }
+pre code { padding: 0; font-size: 0.85em; background: none; }
+
+table { display: table; width: 100%; }
+th, td { padding: 8px 12px 8px 0; border: 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+
+hr { margin: 44px 0; }
+
+/* ---------- Fondo pagina ---------- */
+
+.site-footer { margin-top: 64px; font-size: var(--small); }
+.site-footer p { margin: 0 0 12px; }
+
+/* Post precedente e successivo */
+.post-nav { display: grid; gap: 18px; margin: 64px 0 0; font-size: var(--small); }
+.post-nav a { border: 0; padding: 0; color: var(--ink); }
+.post-nav span {
+  display: block;
+  color: var(--link);
+  font-size: var(--size);
+  text-decoration: underline 1px var(--line);
+  text-underline-offset: 5px;
+  text-decoration-skip-ink: none;
+}
+.post-nav a:hover span { text-decoration-color: currentColor; }
+
+/* ---------- Chi ha ridotto il movimento sul dispositivo ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .logo i { animation: none; }
+  .menu-items,
+  #menu-toggle:checked ~ .menu-items { transition: none; }
+}

@@ -1,8 +1,9 @@
 {
   "files" : {
     ".github/workflows/pages.yml" : "9ce30cb7ab04fd172058df539836d5324f9d110a",
-    "assets/css/user.css" : "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+    "assets/css/user.css" : "d7af99776cbc6fe0c9b730726faafc38b0dd9270",
     "content/_index.md" : "7861077f359a90e9aaf71b8a8569057099092801",
+    "content/now.md" : "55a7992ea0603cddd99a1d2d6cc96d024dc15e4b",
     "content/posts/2010/01/abitudinari.md" : "e80fa5d3740ced02544f336e6d4c51bf80b1ce19",
     "content/posts/2011/08/convincersi.md" : "59d82d059bf525c99e1d54925d62aaf93548e5c9",
     "content/posts/2011/09/cio-che-rimane.md" : "3903724c9fb40c7906025e48598638be32fb749a",
@@ -58,6 +59,8 @@
     "content/posts/2026/12/tsundoku-update.md" : "34fc92b28a0e988e86881ef2da468df91a7989e4",
     "content/posts/_index.md" : "f5ed717bad58adef503251e51c56199ce82653b6",
     "hugo.toml" : "0a71a185e2111118baba50e1bbf9ed8120e609f5",
+    "layouts/_partials/nav.html" : "05c4cb0f801b178b912d9a34a032e40a399d216c",
+    "layouts/page.html" : "a139c58784ec83abf6f47cbd721ccbe3ea8bec82",
     "static/media/2011/1a109e22ae4245d283fed3ff2b828ef8.webp" : "cf995e528e455739c70de378c26a6a8928413ec4",
     "static/media/2011/e4170c2ef68c40318322885170271276.webp" : "6428122af6fae73a1e64b23b58f60223e6204625",
     "static/media/2018/e400f84a8b1c4823964d52219de6a431.webp" : "911b9b18f4880e4bef54bf41bf795c2e94fa65d2",
@@ -101,7 +104,7 @@
     "themes/essential/layouts/taxonomy.html" : "79525aaca1feb40feac7b8ec7d519b1c052e7cd4",
     "themes/essential/layouts/term.html" : "f28971979853c20b9be64ae32167d264efcd17f3"
   },
-  "publishedAt" : "2027-01-01T11:04:40Z",
+  "publishedAt" : "2027-01-01T11:17:42Z",
   "theme" : "essential 1.1.0",
   "version" : 1
 }

@@ -1,0 +1,14 @@
+{{ define "main" }}
+<article>
+<h1>{{ .Title }}</h1>
+{{ if eq .Type "posts" }}{{ partial "meta.html" . }}{{ end }}
+{{ .Content }}
+{{ partial "tags.html" . }}
+</article>
+{{ if eq .Type "posts" }}{{ $posts := (where site.RegularPages "Section" "posts").ByDate.Reverse }}
+{{ $older := $posts.Prev . }}{{ $newer := $posts.Next . }}
+{{ if or $older $newer }}<nav class="post-nav">
+{{ with $older }}<a rel="prev" href="{{ .RelPermalink }}">Precedente<span>{{ .Title }}</span></a>{{ end }}
+{{ with $newer }}<a rel="next" href="{{ .RelPermalink }}">Successivo<span>{{ .Title }}</span></a>{{ end }}
+</nav>{{ end }}{{ end }}
+{{ end }}
