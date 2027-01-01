@@ -61,6 +61,7 @@
     "hugo.toml" : "5f0e743bcf5c770b7ffebde4cb1d49f0404b9102",
     "layouts/_partials/nav.html" : "05c4cb0f801b178b912d9a34a032e40a399d216c",
     "layouts/page.html" : "a139c58784ec83abf6f47cbd721ccbe3ea8bec82",
+    "layouts/partials/user/head.html" : "849df8a2aafb3a1b13a996f879bbdb0a50487264",
     "static/media/2011/1a109e22ae4245d283fed3ff2b828ef8.webp" : "cf995e528e455739c70de378c26a6a8928413ec4",
     "static/media/2011/e4170c2ef68c40318322885170271276.webp" : "6428122af6fae73a1e64b23b58f60223e6204625",
     "static/media/2018/e400f84a8b1c4823964d52219de6a431.webp" : "911b9b18f4880e4bef54bf41bf795c2e94fa65d2",
@@ -73,6 +74,7 @@
     "static/media/2026/delta-mb.webp" : "2c5ae22e2b9dc00c9d48fafacec43c0dcb19766d",
     "static/media/2026/travelers.webp" : "6768828e255039acbbbcaf66bd0010f516dee0e1",
     "static/media/2027/marginalia-favicon.png" : "64b2dd3bf8c3a75e57d63ce1cb274cfde7327315",
+    "static/media/marginalia-favicon.png" : "23a296ff5b3cea0050e7ca59158326bc875311fa",
     "themes/essential/assets/css/main.css" : "24a412f728a8c8b3533007a542eed1f86625e724",
     "themes/essential/i18n/de.toml" : "16b76954cf2c4311bf9d982d32220252658d45ce",
     "themes/essential/i18n/en.toml" : "149a31c940a2a5edaaeb5f992c21b60140ed2c15",
@@ -104,7 +106,7 @@
     "themes/essential/layouts/taxonomy.html" : "79525aaca1feb40feac7b8ec7d519b1c052e7cd4",
     "themes/essential/layouts/term.html" : "f28971979853c20b9be64ae32167d264efcd17f3"
   },
-  "publishedAt" : "2027-01-01T11:22:48Z",
+  "publishedAt" : "2027-01-01T11:25:18Z",
   "theme" : "essential 1.1.0",
   "version" : 1
 }
