@@ -2,7 +2,7 @@
   "files" : {
     ".github/workflows/pages.yml" : "9ce30cb7ab04fd172058df539836d5324f9d110a",
     "assets/css/user.css" : "d7af99776cbc6fe0c9b730726faafc38b0dd9270",
-    "content/_index.md" : "2543d7b8bbd8d71326a7dc3ed381c2e0fa53de00",
+    "content/_index.md" : "2aa513dc8198ebb3cb9f19b386bfde54f6bf04d5",
     "content/now.md" : "1861f2e0fccdd8d65dd8e482d26df116157b7777",
     "content/posts/2010/01/abitudinari.md" : "e80fa5d3740ced02544f336e6d4c51bf80b1ce19",
     "content/posts/2011/08/convincersi.md" : "59d82d059bf525c99e1d54925d62aaf93548e5c9",
@@ -106,7 +106,7 @@
     "themes/essential/layouts/taxonomy.html" : "79525aaca1feb40feac7b8ec7d519b1c052e7cd4",
     "themes/essential/layouts/term.html" : "f28971979853c20b9be64ae32167d264efcd17f3"
   },
-  "publishedAt" : "2027-01-01T11:28:52Z",
+  "publishedAt" : "2027-01-01T11:30:25Z",
   "theme" : "essential 1.1.0",
   "version" : 1
 }
