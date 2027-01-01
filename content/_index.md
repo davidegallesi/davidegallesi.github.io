@@ -2,4 +2,4 @@
   "title" : "marginalia"
 }
 
-{{< posts limit="5" >}}
+{{< posts limit="11" >}}
