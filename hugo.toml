@@ -75,7 +75,7 @@ source = "static/media"
 target = "assets/media"
 
 [[menus.main]]
-name = "Home"
+name = "home"
 url = "/"
 weight = 1
 
