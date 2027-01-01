@@ -1,9 +1,8 @@
 {{ define "main" }}
 <article>
 <h1>{{ .Title }}</h1>
-{{ if eq .Type "posts" }}<p class="meta"><time datetime="{{ .Date.Format "2006-01-02T15:04:05Z07:00" }}">{{ time.Format ":date_long" .Date }}</time></p>{{ end }}
+{{ if eq .Type "posts" }}{{ partial "meta.html" . }}{{ end }}
 {{ .Content }}
-{{ with .GetTerms "tags" }}<p class="tags">{{ range . }}<a href="{{ .RelPermalink }}">#{{ .LinkTitle }}</a> {{ end }}</p>{{ end }}
-{{ with .Params.draftTags }}<p class="tags">{{ range . }}<a href="{{ relURL (printf "tags/%s/" (urlize .)) }}">#{{ . }}</a> {{ end }}</p>{{ end }}
+{{ partial "tags.html" . }}
 </article>
 {{ end }}

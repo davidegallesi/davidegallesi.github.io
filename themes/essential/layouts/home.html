@@ -1,8 +1,14 @@
 {{ define "main" }}
-{{ .Content }}
-{{ if not (or (.HasShortcode "posts") (.HasShortcode "archive")) }}{{ $posts := (where site.RegularPages "Section" "posts").ByDate.Reverse }}
+{{ $pager := partial "pager.html" . }}
+{{ if or (not $pager) (eq $pager.PageNumber 1) }}{{ .Content }}{{ end }}
+{{ if $pager }}
 <section class="latest">
-{{ partial "post-list.html" (first 10 $posts) }}
-{{ if gt (len $posts) 10 }}<p><a href="{{ relURL "posts/" }}">{{ T "all" }}</a></p>{{ end }}
+{{ range $pager.Pages }}{{ partial "entry.html" . }}{{ else }}{{ partial "post-list.html" slice }}{{ end }}
+{{ if gt $pager.TotalPages 1 }}<nav class="pager">{{ with $pager.Prev }}<a class="newer" rel="prev" href="{{ .URL }}">← {{ T "newer" }}</a>{{ end }}{{ with $pager.Next }}<a class="older" rel="next" href="{{ .URL }}">{{ T "older" }} →</a>{{ end }}</nav>{{ end }}
+</section>
+{{ else if not (partial "lists-posts.html" .) }}{{ $posts := (where site.RegularPages "Section" "posts").ByDate.Reverse }}
+<section class="latest">
+{{ partial "post-list.html" (first site.Params.postsPerPage $posts) }}
+{{ if gt (len $posts) site.Params.postsPerPage }}<p><a href="{{ relURL "posts/" }}">{{ T "all" }}</a></p>{{ end }}
 </section>{{ end }}
 {{ end }}

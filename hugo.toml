@@ -3,12 +3,28 @@ baseURL = "https://davidegallesi.github.io/"
 theme = "essential"
 defaultContentLanguage = "en"
 timeZone = "Europe/Rome"
+# Words are counted by letters where spaces do not part them.
+hasCJKLanguage = false
 enableRobotsTXT = true
 # Dates are never in the future; this forgives clocks that disagree.
 buildFuture = true
 
 [languages.en]
 locale = "en"
+
+[params]
+home = "titles"
+postsPerPage = 10
+showsDates = true
+showsTags = true
+showsReadingTime = true
+archiveByYear = true
+navigation = "below"
+colorScheme = "automatic"
+footer = ""
+
+[pagination]
+disableAliases = true
 
 [taxonomies]
 tag = "tags"
@@ -23,6 +39,9 @@ taxonomy = ["html"]
 unsafe = true
 [markup.goldmark.extensions]
 typographer = false
+# Notes of several posts can be on the same page.
+[markup.goldmark.extensions.footnote]
+enableAutoIDPrefix = true
 [markup.goldmark.parser]
 wrapStandAloneImageWithinParagraph = false
 [markup.highlight]

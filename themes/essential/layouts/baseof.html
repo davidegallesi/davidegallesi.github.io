@@ -1,31 +1,36 @@
+{{- $scheme := site.Params.colorScheme -}}
+{{- $address := .Permalink -}}
+{{- with partial "pager.html" . }}{{ if gt .PageNumber 1 }}{{ $address = absURL (strings.TrimPrefix (relURL "") .URL) }}{{ end }}{{ end -}}
 <!DOCTYPE html>
-<html lang="{{ or .Params.lang site.Language.Name }}">
+<html lang="{{ or .Params.lang site.Language.Name }}"{{ if ne $scheme "automatic" }} data-theme="{{ $scheme }}"{{ end }}>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="color-scheme" content="light dark">
+<meta name="color-scheme" content="{{ if eq $scheme "automatic" }}light dark{{ else }}{{ $scheme }}{{ end }}">
 <title>{{ if .IsHome }}{{ site.Title }}{{ else }}{{ with partial "title.html" . }}{{ . }} · {{ end }}{{ site.Title }}{{ end }}</title>
 {{ with .Description }}<meta name="description" content="{{ . }}">{{ end }}
-<link rel="canonical" href="{{ .Permalink }}">
+<link rel="canonical" href="{{ $address }}">
 <meta property="og:title" content="{{ if .IsHome }}{{ site.Title }}{{ else }}{{ partial "title.html" . }}{{ end }}">
 <meta property="og:type" content="{{ if eq .Type "posts" }}article{{ else }}website{{ end }}">
-<meta property="og:url" content="{{ .Permalink }}">
+<meta property="og:url" content="{{ $address }}">
 {{ with .Description }}<meta property="og:description" content="{{ . }}">{{ end }}
 {{ range .Params.images }}<meta property="og:image" content="{{ absURL (strings.TrimPrefix "/" .) }}">{{ end }}
 {{ with site.Home.OutputFormats.Get "rss" }}<link rel="alternate" type="application/rss+xml" title="{{ site.Title }}" href="{{ .RelPermalink }}">{{ end }}
-{{ range slice "css/main.css" "css/user.css" }}{{ with resources.Get . }}{{ with . | fingerprint }}<link rel="stylesheet" href="{{ .RelPermalink }}">
+{{ range slice "css/main.css" "css/options.css" "css/user.css" }}{{ with resources.Get . }}{{ with . | fingerprint }}<link rel="stylesheet" href="{{ .RelPermalink }}">
 {{ end }}{{ end }}{{ end }}{{ if templates.Exists "_partials/user/head.html" }}{{ partial "user/head.html" . }}{{ end }}
 </head>
 <body class="{{ .Kind }}{{ if eq .Type "posts" }} post{{ end }}">
-<header class="site-header">
+<header class="site-header{{ if eq site.Params.navigation "beside" }} beside{{ end }}">
 <a class="site-title" href="{{ relURL "" }}">{{ site.Title }}</a>
-{{ with site.Menus.main }}<nav>{{ range . }}<a href="{{ .URL }}">{{ .Name }}</a> {{ end }}</nav>{{ end }}
+{{ if ne site.Params.navigation "bottom" }}{{ partial "nav.html" . }}{{ end }}
 {{ if templates.Exists "_partials/user/header.html" }}<div class="user-header">{{ partial "user/header.html" . }}</div>{{ end }}
 </header>
 <main>
 {{ block "main" . }}{{ end }}
 </main>
 <footer class="site-footer">
+{{ if eq site.Params.navigation "bottom" }}{{ partial "nav.html" . }}{{ end }}
+{{ with site.Params.footer }}<div class="footer-text">{{ $.RenderString (dict "display" "block") . }}</div>{{ end }}
 {{ if templates.Exists "_partials/user/footer.html" }}{{ partial "user/footer.html" . }}{{ end }}
 </footer>
 {{ if templates.Exists "_partials/user/scripts.html" }}{{ partial "user/scripts.html" . }}{{ end }}

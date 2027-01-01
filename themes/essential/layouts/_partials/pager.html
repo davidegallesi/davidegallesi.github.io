@@ -1,0 +1,6 @@
+{{- /* The page of the home page being made, when it shows whole posts or excerpts. */ -}}
+{{- $pager := false -}}
+{{- if and .IsHome (ne site.Params.home "titles") (not (partial "lists-posts.html" .)) -}}
+{{- $pager = .Paginate (where site.RegularPages "Section" "posts").ByDate.Reverse site.Params.postsPerPage -}}
+{{- end -}}
+{{- return $pager -}}

@@ -1,0 +1,2 @@
+{{ if site.Params.showsTags }}{{ with .GetTerms "tags" }}<p class="tags">{{ range . }}<a href="{{ .RelPermalink }}">#{{ .LinkTitle }}</a> {{ end }}</p>{{ end }}
+{{ with .Params.draftTags }}<p class="tags">{{ range . }}<a href="{{ relURL (printf "tags/%s/" (urlize .)) }}">#{{ . }}</a> {{ end }}</p>{{ end }}{{ end }}

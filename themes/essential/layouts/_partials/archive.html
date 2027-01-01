@@ -1,2 +1,3 @@
-{{ range (where site.RegularPages "Section" "posts").ByDate.Reverse.GroupByDate "2006" }}<h2>{{ .Key }}</h2>
-{{ partial "post-list.html" .Pages }}{{ else }}{{ partial "post-list.html" slice }}{{ end }}
+{{ $posts := (where site.RegularPages "Section" "posts").ByDate.Reverse }}
+{{ if and site.Params.archiveByYear $posts }}{{ range $posts.GroupByDate "2006" }}<h2>{{ .Key }}</h2>
+{{ partial "post-list.html" .Pages }}{{ end }}{{ else }}{{ partial "post-list.html" $posts }}{{ end }}

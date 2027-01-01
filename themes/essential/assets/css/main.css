@@ -1,19 +1,27 @@
 :root {
   --text: #222; --quiet: #666; --back: #fff; --line: #ddd; --link: #0b57a4; --code: #f4f4f2;
+  --font: ui-serif, Georgia, serif; --ui: system-ui, sans-serif;
 }
+/* :where adds no weight: the user's own :root still wins. */
 @media (prefers-color-scheme: dark) {
-  :root { --text: #e4e4e2; --quiet: #a0a09c; --back: #1b1b1a; --line: #3a3a38; --link: #8ab8ec; --code: #282826; }
+  :root:where(:not([data-theme="light"])) { --text: #e4e4e2; --quiet: #a0a09c; --back: #1b1b1a; --line: #3a3a38; --link: #8ab8ec; --code: #282826; }
 }
+:root:where([data-theme="dark"]) { --text: #e4e4e2; --quiet: #a0a09c; --back: #1b1b1a; --line: #3a3a38; --link: #8ab8ec; --code: #282826; }
 * { box-sizing: border-box; }
 body {
   margin: 0 auto; padding: 2rem 1.25rem; max-width: 42rem;
   background: var(--back); color: var(--text);
-  font: 1.0625rem/1.65 ui-serif, Georgia, serif;
+  font: 1.0625rem/1.65 var(--font);
 }
-.site-header, .site-footer, .meta, .tags, .post-list time { font-family: system-ui, sans-serif; }
+.site-header, .site-footer, .meta, .tags, .more, .pager, .post-list time { font-family: var(--ui); }
 .site-header { margin-bottom: 3rem; }
 .site-title { font-weight: 700; font-size: 1.2rem; color: inherit; text-decoration: none; }
 nav { margin-top: .4rem; }
+.beside { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .3rem 1.5rem; }
+.beside nav { margin-top: 0; }
+.beside nav a { margin: 0 0 0 .9rem; }
+.beside nav a:first-child { margin-left: 0; }
+.beside .user-header { flex-basis: 100%; }
 nav a { margin-right: .9rem; }
 a { color: var(--link); text-underline-offset: .15em; }
 h1, h2, h3 { line-height: 1.25; margin: 2em 0 .6em; }
@@ -32,6 +40,15 @@ hr { border: 0; border-top: 1px solid var(--line); margin: 2.5rem 0; }
 .post-list, .tag-list { list-style: none; padding: 0; }
 .post-list li { display: flex; gap: 1rem; margin: .5rem 0; }
 .post-list time { flex: 0 0 7.5rem; padding-top: .15rem; }
+.entry + .entry { margin-top: 3rem; padding-top: 3rem; border-top: 1px solid var(--line); }
+.latest { margin-top: 3rem; }
+.entry-title { margin-top: 0; }
+.entry-title a { color: inherit; text-decoration: none; }
+.entry-title a:hover { text-decoration: underline; }
+.more { font-size: .9rem; }
+.pager { display: flex; margin-top: 3rem; }
+.pager a { margin: 0; }
+.pager .older { margin-left: auto; }
 .gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr)); gap: .6rem; margin: 1.5rem 0; }
 .gallery img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 4px; }
 .site-footer { margin-top: 4rem; }

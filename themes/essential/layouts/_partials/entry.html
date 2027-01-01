@@ -1,0 +1,8 @@
+{{- /* A post on the home page: whole, or its description or beginning. */ -}}
+<article class="entry">
+<h2 class="entry-title"><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
+{{ partial "meta.html" . }}
+{{ if eq site.Params.home "full" }}{{ .Content }}
+{{ partial "tags.html" . }}{{ else }}{{ $more := .Truncated }}{{ with .Description }}{{ $more = true }}<p>{{ . }}</p>{{ else }}{{ .Summary }}{{ end }}
+{{ if $more }}<p class="more"><a href="{{ .RelPermalink }}" aria-label="{{ T "more" }}: {{ .Title }}">{{ T "more" }}</a></p>{{ end }}{{ end }}
+</article>
